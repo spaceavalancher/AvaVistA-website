@@ -1,0 +1,5 @@
+[
+ ["Poulain et al. (2023)","Performance and limits of a shallow-water model for landslide-generated tsunamis","https://academic.oup.com/gji/article/233/2/796/6880158","Laboratory and Montagne Pelée studies using HySEA and SHALTOP."],
+ ["Lucas et al. (2011)","Influence of the scar geometry on landslide dynamics and deposits","https://doi.org/10.1029/2011JE003803","SHALTOP applied to Martian landslides."],
+ ["Blatny and Gaume (2025)","Matter (v1): an open-source MPM solver for granular matter","https://gmd.copernicus.org/articles/18/9149/2025/","Material-point modelling of granular flows."]
+]

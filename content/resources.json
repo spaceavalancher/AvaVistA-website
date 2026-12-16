@@ -1,0 +1,5 @@
+[
+ ["Blatten rock–ice avalanche","Interactive SHALTOP visualization and event context from PHYGRAV. The linked case is a web visualization.","https://phygrav.ipgp.fr/Simuls/Shaltop/"],
+ ["SHALTOP model archive","Upstream model, guide and examples. Check output compatibility before opening data in Studio.","https://doi.org/10.5281/zenodo.10964107"],
+ ["MATTER reference archive","Upstream solver and examples by Blatny and Gaume.","https://doi.org/10.5281/zenodo.15052337"]
+]

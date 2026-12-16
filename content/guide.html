@@ -1,0 +1,14 @@
+<p class="notice">This guide covers the publicly documented Technology Preview II baseline. For packages and installation details for the current binary preview, use the <a href="/download/">downloads page</a>.</p>
+<h2 id="installation">Installation and verification</h2>
+<p>Choose the package for your operating system and CPU. Follow the upstream instructions for that release. Compare the package SHA-256 against its published digest using <code>shasum -a 256 FILE</code> on macOS, <code>sha256sum FILE</code> on Linux, or <code>Get-FileHash FILE -Algorithm SHA256</code> in PowerShell.</p>
+<h2 id="getting-started">Getting started</h2>
+<ol><li>Keep the original solver output and configuration together. Match the output profile to the <a href="/models/">supported models</a>.</li><li>Open the run in Studio and select its case and representation. Confirm units, spatial coordinates and available time stamps.</li><li>Use the 3D view and timeline to inspect saved frames. Confirm the displayed time before recording a measurement.</li><li>Probe the native field or use a compatible instrument. Record the solver, version, physical units, time support and analysis settings alongside exported results.</li></ol>
+<h2>Scientific reference</h2>
+<p>Read the <a href="/science/">scientific interpretation notes</a> for reproducibility and the distinction between native and derived quantities. Consult the numerical model’s original documentation for governing equations and output conventions.</p>
+<h2>Supported formats</h2>
+<p>Start with the model profile. Native grids, rasters, particle files and NetCDF are interpreted according to their respective solver and metadata. A file extension alone cannot identify a qualified simulation output.</p>
+<h2>Troubleshooting and FAQs</h2>
+<details><summary>Why is a simulation missing from the catalogue?</summary><p>Check that the source contains an intact run and the expected metadata. Check its profile against the model documentation.</p></details>
+<details><summary>Why is a diagnostic unavailable?</summary><p>Some diagnostics require qualified mass, velocity or time data. Unavailable samples cannot be interpreted as physical zeroes.</p></details>
+<details><summary>Why does the plot use a different time axis?</summary><p>Raster, particle and gauge outputs may have separate native time axes. Verify the sampling support before comparing observations.</p></details>
+<details><summary>Where should I report an issue?</summary><p>Use the <a href="https://github.com/adakite/AvaVistA-preview/issues">public issue tracker</a>. Include the software version, platform and relevant output profile. Share only cleared data.</p></details>

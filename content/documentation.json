@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "preview-ii",
+    "version": "Technology Preview II reference",
+    "tag": "v0.4.0-beta.1-dev.5f.2",
+    "file": "guide.html",
+    "guide": "https://github.com/adakite/AvaVistA-preview/blob/main/docs/USER_GUIDE.md",
+    "installation": "https://github.com/adakite/AvaVistA-preview/blob/main/INSTALLATION.md"
+  }
+]

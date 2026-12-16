@@ -1,0 +1,25 @@
+{
+  "v0.4.0-beta.1-dev.6c.4": {
+    "title": "AvaVistA Studio binary preview",
+    "status": "Binary preview · prerelease",
+    "note": "GitHub publishes four platform packages and a SHA-256 file for each. Review the upstream installation guide for platform requirements and signing details.",
+    "assets": {
+      "AvaVistA-Studio-0.4.0-beta.1-dev.6c.4-linux-x64-gpu.AppImage": {
+        "sha256": "f90f96feffcb1dcd6fd70ade925da6d36610e81d3ed798db81c5b58f3a14e10f",
+        "note": "AppImage. Consult the upstream guide for runtime and GPU requirements."
+      },
+      "AvaVistA-Studio-0.4.0-beta.1-dev.6c.4-macos-arm64-gpu.dmg": {
+        "sha256": "28a85a06e8e215ac44c99791eaa98cc1ff8ca0ce4c0e19c6ab0b7024b8475328",
+        "note": "Apple Silicon DMG. Ad hoc signed and not notarized."
+      },
+      "AvaVistA-Studio-0.4.0-beta.1-dev.6c.4-macos-intel-gpu.dmg": {
+        "sha256": "0ce58c79169997ae08dda47d7607abd32bee24d9defa7e75cc5315863a07fea5",
+        "note": "Intel DMG. Ad hoc signed and not notarized."
+      },
+      "AvaVistA-Studio-0.4.0-beta.1-dev.6c.4-windows-x64-gpu.exe": {
+        "sha256": "0f560bb9397b1a4c47e79c4e223b488cc572a277f7d6178e307d39deb858b8f5",
+        "note": "Portable executable. The upstream guide describes the preview executable as unsigned."
+      }
+    }
+  }
+}

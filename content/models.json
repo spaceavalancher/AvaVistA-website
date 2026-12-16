@@ -1,0 +1,7 @@
+[
+ ["SHALTOP","Bouchut, Mangeney and collaborators","https://doi.org/10.5281/zenodo.10964107","Native binary grids and saved time axes. Terrain, flow surface and reconstructed particles. Qualified diagnostics include thickness, kinematics and mass. Display particles are reconstructed."],
+ ["MATTER","Lars Blatny and Johan Gaume","https://github.com/larsblatny/matter","Native MPM material points and declared static geometry. Physical centre of mass requires qualified point masses. Display radius carries no volume information."],
+ ["r.avaflow","Martin Mergili and collaborators","https://www.landslidemodels.org/r.avaflow/","Qualified ASCII raster profiles and run summaries. Phase-specific volume and mass depend on vertical thickness and phase density."],
+ ["AvaFrame","Austrian Avalanche and Torrent Service and Austrian Research Centre for Forests","https://docs.avaframe.org/en/stable/","Qualified com1DFA and com6RockAvalanche exports. Raster and numeric particle exports retain separate supports and time axes."],
+ ["Landslide-HySEA","EDANYA research group","https://edanya.uma.es/hysea/","Qualified NetCDF spatial grids, bathymetry, free-water surface and gauge time series. Layered views require compatible grids and time metadata."]
+]

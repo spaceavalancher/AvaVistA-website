@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Avalanche flow over complex terrain",
+    "image": "flow.webp",
+    "width": 1600,
+    "height": 1060,
+    "alt": "Purple flow visualization descending a grey model terrain in the AvaVistA viewport",
+    "model": "SHALTOP",
+    "quantity": "Flow thickness field with material shading",
+    "source": "Cropped viewport from the historical AvaVistA demonstration. The original run is not provided as a downloadable case.",
+    "context": "The historical preview displays the SHALTOP thickness field with lighting and material effects. Use the model guide for the native output conventions.",
+    "related": "/models/"
+  },
+  {
+    "title": "Earlier in the preview sequence",
+    "image": "flow-sequence-2.webp",
+    "width": 1600,
+    "height": 1060,
+    "alt": "Purple flow occupies the upper part of the grey terrain",
+    "model": "SHALTOP",
+    "quantity": "Flow thickness field with material shading",
+    "source": "Viewport crop from the same public AvaVistA demonstration. Sequence labels refer to the recording order.",
+    "context": "The earlier demonstration frame shows the flow concentrated in the upper reach.",
+    "related": "/models/"
+  },
+  {
+    "title": "Later in the preview sequence",
+    "image": "flow-sequence-22.webp",
+    "width": 1600,
+    "height": 1060,
+    "alt": "Purple flow extends down the channel in the grey terrain",
+    "model": "SHALTOP",
+    "quantity": "Flow thickness field with material shading",
+    "source": "Viewport crop from the same public AvaVistA demonstration. Sequence labels refer to the recording order.",
+    "context": "The later demonstration frame shows how far the visible flow extends into the channel.",
+    "related": "/models/"
+  }
+]

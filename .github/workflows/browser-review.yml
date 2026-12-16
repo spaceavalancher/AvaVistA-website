@@ -1,0 +1,27 @@
+name: Browser review
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r requirements-review.txt
+      - run: python3 -m playwright install ${{ matrix.engine }}
+      - run: python3 scripts/browser_review.py --browser ${{ matrix.engine }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-${{ matrix.engine }}-screenshots
+          path: review/
+          if-no-files-found: ignore
