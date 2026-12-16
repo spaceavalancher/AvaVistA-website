@@ -38,9 +38,11 @@ def review(browser, name):
         context.route("**/*", serve_build)
         page = context.new_page()
         failures = []
+        external = []
         page.on("pageerror", lambda error: failures.append(str(error)))
         page.on("console", lambda message: failures.append(message.text) if message.type == "error" else None)
         page.on("requestfailed", lambda request: failures.append(request.url))
+        page.on("request", lambda request: external.append(request.url) if not request.url.startswith(DOMAIN + "/") else None)
         for route in routes:
             page.goto(DOMAIN + route)
             assert page.locator("main h1").count() == 1, route
@@ -62,8 +64,45 @@ def review(browser, name):
                 assert side_by_side == (label != "mobile"), (name, label)
             slug = route.strip("/").replace("/", "-") or "home"
             page.screenshot(path=output / f"{slug}.png", full_page=True)
+        assert not external, (name, label, external)
+        for route, video, title in (
+            ("/", "Ii5J_jdqnYg", "Episode 00 — Overview"),
+            ("/tutorials/overview/", "Ii5J_jdqnYg", "Episode 00 — Overview"),
+            ("/tutorials/getting-started/", "UKweSyai91Q", "Episode 01 — Getting Started"),
+        ):
+            page.goto(DOMAIN + route)
+            page.wait_for_load_state("networkidle")
+            assert page.locator("iframe").count() == 0
+            button = page.get_by_role("button", name=f"Play {title}; connects to YouTube")
+            before = button.bounding_box()
+            context.route("https://www.youtube-nocookie.com/embed/**",
+                          lambda route: route.fulfill(status=200, content_type="text/html", body="<title>Video test</title>"))
+            button.focus()
+            assert button.evaluate("(element) => element.matches(':focus-visible')")
+            with page.expect_response(f"https://www.youtube-nocookie.com/embed/{video}?autoplay=1"):
+                page.keyboard.press("Enter")
+            iframe = page.locator("iframe")
+            assert iframe.count() == 1 and iframe.get_attribute("title") == title
+            assert iframe.get_attribute("src") == f"https://www.youtube-nocookie.com/embed/{video}?autoplay=1"
+            assert iframe.get_attribute("allowfullscreen") is not None
+            assert "picture-in-picture" in iframe.get_attribute("allow")
+            after = iframe.bounding_box()
+            assert abs(before["width"] - after["width"]) < 1 and abs(before["height"] - after["height"]) < 1
+            context.unroute("https://www.youtube-nocookie.com/embed/**")
+        page.goto(DOMAIN + "/tutorials/overview/")
+        page.wait_for_load_state("networkidle")
+        page.get_by_role("link", name="Next: Episode 01 — Getting Started →").click()
+        assert page.url == DOMAIN + "/tutorials/getting-started/"
+        page.wait_for_load_state("networkidle")
+        page.get_by_role("link", name="Previous: Episode 00 — Overview →").click()
+        assert page.url == DOMAIN + "/tutorials/overview/"
+        page.wait_for_load_state("networkidle")
+        page.get_by_role("link", name="← Back to tutorials").click()
+        assert page.url == DOMAIN + "/tutorials/"
+        page.wait_for_load_state("networkidle")
         page.goto(DOMAIN + "/")
-        page.keyboard.press("Tab")
+        # macOS WebKit uses Option-Tab to include links in keyboard traversal.
+        page.keyboard.press("Alt+Tab" if name == "webkit" else "Tab")
         assert page.evaluate("document.activeElement.textContent.trim()") == "Skip to content"
         page.keyboard.press("Enter")
         assert page.evaluate("document.activeElement.id") == "main"
@@ -79,6 +118,14 @@ def review(browser, name):
         assert page.goto(DOMAIN + "/missing-page/").status == 404
         assert page.get_by_role("heading", name="Page not found").is_visible()
         context.close()
+        no_js = browser.new_context(viewport={"width": width, "height": height}, java_script_enabled=False)
+        no_js.route("**/*", serve_build)
+        fallback = no_js.new_page()
+        fallback.goto(DOMAIN + "/tutorials/overview/")
+        assert fallback.get_by_role("link", name="Watch on YouTube ↗").is_visible()
+        assert fallback.locator("iframe").count() == 0
+        assert not fallback.locator(".video-preview").is_visible()
+        no_js.close()
         print(f"{name} {label}: {len(routes)} routes reviewed and captured")
 
 

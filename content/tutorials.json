@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "episode": "00",
+    "slug": "overview",
+    "title": "Episode 00 — Overview",
+    "description": "An introduction to AvaVistA Studio, from simulation playback and comparison to research tools and supported model families.",
+    "youtube": "Ii5J_jdqnYg",
+    "thumbnail": "/assets/tutorial-Ii5J_jdqnYg.jpg",
+    "duration": "2:33",
+    "documentation": "/documentation/"
+  },
+  {
+    "episode": "01",
+    "slug": "getting-started",
+    "title": "Episode 01 — Getting Started",
+    "description": "Open a SHALTOP simulation, navigate the terrain, explore saved frames and compare field legends.",
+    "youtube": "UKweSyai91Q",
+    "thumbnail": "/assets/tutorial-UKweSyai91Q.jpg",
+    "duration": "2:19",
+    "documentation": "/documentation/"
+  }
+]

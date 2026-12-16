@@ -70,7 +70,24 @@ summary { cursor: pointer; color: var(--accent); }
 details p { margin: .55rem 0; }
 code { font-family: var(--mono); overflow-wrap: anywhere; }
 .muted, .footer-inner { color: var(--muted); }
-.player iframe { display: block; width: min(100%, 56rem); aspect-ratio: 16/9; border: 0; }
+.featured-video { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.tutorial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-block: 1.5rem; }
+.tutorial-card { border: 1px solid var(--line); background: var(--panel); }
+.card-copy { padding: 1.25rem; }
+.card-copy h2 { font-size: 1.4rem; }
+.card-image, .video-preview { position: relative; display: block; width: 100%; aspect-ratio: 16/9; background: #14151a; }
+.card-image img, .video-preview img, .player noscript img { width: 100%; height: 100%; object-fit: cover; }
+.video-preview { padding: 0; border: 0; color: white; cursor: pointer; font: inherit; }
+.play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 3.5rem; height: 3.5rem; padding-left: .2rem; border: 1px solid var(--silica); border-radius: 50%; background: rgba(25, 27, 34, .85); color: white; }
+.video-preview:hover .play-icon, .card-image:hover .play-icon { background: var(--iris); }
+.video-caption { position: absolute; bottom: 0; left: 0; padding: .35rem .65rem; background: rgba(25, 27, 34, .9); font-size: .85rem; text-align: left; }
+.player { width: 100%; aspect-ratio: 16/9; background: #14151a; }
+.player iframe { display: block; width: 100%; height: 100%; border: 0; }
+.player noscript img { aspect-ratio: 16/9; }
+.video-external { margin-top: .6rem; font-size: .9rem; }
+.tutorial-player { max-width: 56rem; }
+.episode-nav { margin: 2rem 0 1rem; justify-content: space-between; gap: 1rem; }
+.episode-nav a { font-size: 1rem; }
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner { font-size: .9rem; }
 .footer-inner span { margin-right: auto; }
@@ -82,7 +99,7 @@ code { font-family: var(--mono); overflow-wrap: anywhere; }
 @media (max-width: 46rem) {
     .wrap { width: calc(100% - 2rem); }
     main { padding-block: 2rem 3rem; }
-    .hero, .grid, .columns { grid-template-columns: minmax(0, 1fr); }
+    .hero, .grid, .columns, .featured-video, .tutorial-grid { grid-template-columns: minmax(0, 1fr); }
     .hero { gap: 1.7rem; }
     nav { column-gap: .8rem; }
     nav a { padding-block: .4rem; }
