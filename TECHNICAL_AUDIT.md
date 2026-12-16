@@ -11,7 +11,7 @@ Technology Preview II (`v0.4.0-beta.1-dev.5f.2`) and Technology Preview I (`v0.3
 - The documented baseline describes GPU 3D exploration, timelines, native probes, virtual instruments, solver-dependent diagnostics and report composition. Avalanches and landslides are explored from saved simulation outputs.
 - SHALTOP, MATTER, r.avaflow, AvaFrame and Landslide-HySEA are described with profile-specific limits. Model projects and publication references are credited independently.
 - Studio is the distributed desktop application. Compute and Immersive are future ecosystem components. Only capabilities supported by public documentation are described.
-- The HTML guide was written for the site and scoped to Technology Preview II. No cleared current PDF, public tutorial video ID or Studio-ready example archive was verified. The site links to publicly accessible projects and case resources.
+- The HTML guide was written for the site and scoped to Technology Preview II. No cleared current PDF or Studio-ready example archive was verified. Public tutorial videos are linked in the tutorial catalogue, alongside publicly accessible projects and case resources.
 - Original AvaVistA software components are identified as MIT licensed by the public distribution repository. Package dependencies and upstream model resources carry their own terms.
 
 ## Sources

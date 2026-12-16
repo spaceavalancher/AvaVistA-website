@@ -16,6 +16,7 @@ REPO = "https://github.com/adakite/AvaVistA-preview"
 RELEASES = REPO + "/releases"
 INSTALLATION = REPO + "/blob/main/INSTALLATION.md"
 ASSET_ROOT = RELEASES + "/download"
+CHANNEL = "https://www.youtube.com/@AvaVista-Studio"
 NAV = {
     "studio": "Studio", "download": "Downloads", "documentation": "Documentation",
     "tutorials": "Tutorials", "gallery": "Gallery", "models": "Models",
@@ -73,11 +74,42 @@ def catalogue():
     )
 
 
+def video_image(entry):
+    return (f'<img src="{escape(entry["thumbnail"])}" width="1280" height="720" '
+            f'alt="" loading="lazy" decoding="async">')
+
+
+def video_player(entry):
+    video = entry["youtube"]
+    title = entry["title"]
+    return f'''<div class="player">
+<button type="button" class="video-preview" data-video="{escape(video)}" data-title="{escape(title)}"
+aria-label="Play {escape(title)}; connects to YouTube">{video_image(entry)}
+<span class="play-icon" aria-hidden="true">▶</span><span class="video-caption">Play video · Connects to YouTube</span></button>
+<noscript>{video_image(entry)}</noscript></div>
+<p class="video-external">{link("Watch on YouTube ↗", f"https://www.youtube.com/watch?v={video}")}</p>'''
+
+
 def build_pages():
     releases = read("releases")
     current = releases[0] if releases else None
     gallery = read("gallery")
     hero = gallery[0]
+    tutorials = sorted(read("tutorials"), key=lambda entry: int(entry["episode"]))
+    episodes, slugs, videos = set(), set(), set()
+    for entry in tutorials:
+        episode, slug, video = entry["episode"], entry["slug"], entry["youtube"]
+        if (not re.fullmatch(r"[0-9]+", episode)
+                or not re.fullmatch(r"[a-z0-9-]+", slug)
+                or not re.fullmatch(r"[A-Za-z0-9_-]{11}", video)
+                or int(episode) in episodes or slug in slugs or video in videos):
+            raise ValueError("Invalid or duplicate tutorial episode, slug or video ID")
+        if not re.fullmatch(r"/assets/[A-Za-z0-9_.-]+", entry["thumbnail"]):
+            raise ValueError("Invalid local tutorial thumbnail")
+        episodes.add(int(episode))
+        slugs.add(slug)
+        videos.add(video)
+    overview = next((entry for entry in tutorials if entry["slug"] == "overview"), None)
     release_strip = (
         f'<span>{escape(current["status"])} <strong>{escape(current["version"])}</strong></span>'
         f'{link("Release notes ↗", "/releases/")}' if current else link("GitHub Releases ↗", RELEASES)
@@ -87,25 +119,32 @@ def build_pages():
         f'<h3>{link(name, url) if url else escape(name)}</h3><p>{escape(text)}</p></article>'
         for name, status, text, url in read("products")
     )
+    featured = ""
+    if overview:
+        featured = f'''<section class="section featured-video" id="overview-video"><div><p class="eyebrow">Introduction · {escape(overview["duration"])}</p>
+<h2>{escape(overview["title"])}</h2><p>{escape(overview["description"])}</p>
+{link("All tutorials →", "/tutorials/")}</div><div>{video_player(overview)}</div></section>'''
     page("/", "AvaVistA", DESCRIPTION, f'''
 <section class="hero">
   <div class="hero-copy"><p class="eyebrow">Scientific visualization</p><h1>AvaVistA</h1>
   <p class="lead">{DESCRIPTION}</p>
   <div class="actions">{link("Download Studio ↓", "/download/", "button primary")}
-  {link("Documentation", "/documentation/", "button")}</div>
+  {link("Documentation", "/documentation/", "button")}
+  {link("Watch overview ↓", "#overview-video", "button") if overview else ""}</div>
   {link("Browse tutorials →", "/tutorials/", "quiet")}</div>
   <figure class="hero-image">{figure(hero, hero=True)}
   <figcaption>{escape(hero["model"])} <span>{escape(hero["quantity"])} · Historical preview</span></figcaption></figure>
 </section>
 <div class="release-strip">{release_strip}</div>
+{featured}
 <section class="section"><div class="section-head"><h2>Explore the ecosystem</h2>
 {link("Public distribution ↗", REPO)}</div><div class="columns">{products}</div></section>
 <section class="section context"><h2>Research context</h2><p>AvaVistA is developed by Antoine Lucas (IPGP / CNRS) within the PHYGRAV platform for hydro-gravitational hazards.</p>{link("Science and reproducibility →", "/science/")}</section>''')
 
     scope = read("studio")
     page("/studio/", "AvaVistA Studio", DESCRIPTION,
-         intro("AvaVistA Studio", DESCRIPTION, scope["release"]) + '''
-''')
+         intro("AvaVistA Studio", DESCRIPTION, scope["release"]) +
+         f'<p>{link("Get started with Studio →", "/tutorials/getting-started/")}</p>')
 
     downloads = ""
     if current:
@@ -156,30 +195,38 @@ def build_pages():
 <section class="section"><h2>Reference</h2><div class="columns">
 <article><h3><a href="/models/">Supported formats →</a></h3><p>Native profiles and model-specific limitations.</p></article>
 <article><h3><a href="/science/">Scientific reference →</a></h3><p>Interpretation, reproducibility and citation.</p></article>
-<article><h3><a href="/tutorials/">Tutorials and cases →</a></h3><p>Upstream examples for further exploration.</p></article></div></section>''')
+<article><h3><a href="/tutorials/">Tutorials and cases →</a></h3><p>Video walkthroughs and upstream examples for further exploration.</p></article></div></section>''')
 
-    tutorials = []
-    for entry in read("tutorials"):
+    cards = []
+    for index, entry in enumerate(tutorials):
         slug = entry["slug"]
-        video = entry.get("youtube")
-        if not re.fullmatch(r"[a-z0-9-]+", slug) or (video and not re.fullmatch(r"[A-Za-z0-9_-]{11}", video)):
-            raise ValueError("Invalid tutorial slug or video ID")
         path = f"/tutorials/{slug}/"
-        details = f'{entry["difficulty"]} · {entry["duration"]} · {entry["version"]}'
-        tutorials.append(f'<article class="entry"><h2>{link(entry["title"], path)}</h2><p>{escape(details)}</p><p>{escape(entry["description"])}</p></article>')
-        player = ""
-        if video:
-            player = f'''<div class="player"><button class="button" type="button" data-video="{video}">Load YouTube video</button>
-<p>Loading the video connects to YouTube.</p></div><p>{link("Watch on YouTube ↗", f"https://www.youtube.com/watch?v={video}")}</p>'''
+        details = " · ".join(filter(None, (f'Episode {entry["episode"]}', entry.get("duration"),
+                                           entry.get("difficulty"), entry.get("version"))))
+        cards.append(f'''<article class="tutorial-card"><a class="card-image" href="{escape(path)}"
+aria-label="View {escape(entry["title"])}">{video_image(entry)}<span class="play-icon" aria-hidden="true">▶</span></a>
+<div class="card-copy"><p class="eyebrow">{escape(details)}</p><h2>{link(entry["title"], path)}</h2>
+<p>{escape(entry["description"])}</p>{link("View tutorial →", path)}</div></article>''')
+        previous = tutorials[index - 1] if index else None
+        following = tutorials[index + 1] if index + 1 < len(tutorials) else None
+        navigation = "".join(
+            link(f'{label}: {item["title"]} →', f'/tutorials/{item["slug"]}/')
+            for label, item in (("Previous", previous), ("Next", following)) if item
+        )
         page(path, entry["title"], entry["description"],
-             intro(entry["title"], entry["description"], details) + player +
-             f'''<section class="reading"><h2>Instructions</h2><ol>{list_items(entry["steps"])}</ol>
-<h2>Expected output</h2><p>{escape(entry["output"])}</p><div class="actions">
+             intro(entry["title"], entry["description"], details) +
+             f'<div class="tutorial-player">{video_player(entry)}</div>' +
+             '<section class="reading">' +
+             (f'<h2>Instructions</h2><ol>{list_items(entry["steps"])}</ol>' if entry.get("steps") else "") +
+             (f'<h2>Expected output</h2><p>{escape(entry["output"])}</p>' if entry.get("output") else "") +
+             f'''<div class="actions">
 {link("Associated dataset ↗", entry["dataset"]) if entry.get("dataset") else ""}
-{link("Related documentation", entry["documentation"])}</div></section>''')
+{link("Related documentation →", entry["documentation"]) if entry.get("documentation") else ""}
+</div></section><nav class="episode-nav" aria-label="Episode navigation">{navigation}</nav>
+<p>{link("← Back to tutorials", "/tutorials/")}</p>''')
     page("/tutorials/", "Tutorials", "Workflow tutorials and example simulation cases.",
          intro("Tutorials", "Workflow demonstrations and example simulation cases.") +
-         ("".join(tutorials) or '<p class="notice">Dedicated tutorial videos are not yet published. Start with the <a href="/documentation/">versioned guide</a>.</p>') +
+         f'<div class="tutorial-grid">{"".join(cards)}</div><p>{link("AvaVistA Studio on YouTube ↗", CHANNEL)}</p>' +
          '<section class="section"><h2>Example cases and upstream data</h2>' + catalogue() + '</section>')
 
     page("/gallery/", "Gallery", "Authentic AvaVistA views with simulation provenance.",
@@ -236,6 +283,7 @@ def render(path, title, description, body):
 <meta property="og:url" content="{escape(canonical)}"><meta property="og:image" content="{DOMAIN}/assets/flow.webp">
 <meta property="og:image:alt" content="Historical AvaVistA simulation viewport">
 <link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="stylesheet" href="/assets/site.css">
+<noscript><style>.video-preview {{ display: none; }}</style></noscript>
 <script defer src="/assets/video.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/"><img src="/assets/icon.png" width="38" height="38" alt="">AvaVistA</a>
@@ -243,7 +291,7 @@ def render(path, title, description, body):
 <main id="main" class="wrap {'home' if path == '/' else ''}" tabindex="-1">{body}</main>
 <footer class="site-footer"><div class="wrap footer-inner"><span>AvaVistA · Scientific software</span>
 <a href="https://geophysx.edu.eu.org">geophysX ↗</a><a href="https://phygrav.ipgp.fr/">PHYGRAV ↗</a>
-<a href="{REPO}">GitHub ↗</a></div></footer></body></html>
+<a href="{REPO}">GitHub ↗</a><a href="{CHANNEL}">YouTube ↗</a></div></footer></body></html>
 '''
 
 

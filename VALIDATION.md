@@ -1,5 +1,11 @@
 # Pre-publication validation
 
+## Tutorial video integration review
+
+The public videos and their official thumbnails were checked against the AvaVistA Studio YouTube channel. Episode 00 runs 2:33 and Episode 01 runs 2:19. The build remains offline; the release check alone queries the public GitHub API.
+
+`python3 scripts/update_releases.py --check`, `python3 scripts/build_site.py build`, and `python3 scripts/check.py` passed. The browser review passed in Chromium and WebKit at desktop, tablet and mobile sizes, covering every generated route, local links and images, episode navigation, keyboard activation, disabled-JavaScript fallback, and the absence of external requests before activation. Player creation is tested with a locally fulfilled iframe; a separate live Chromium check confirmed both YouTube videos played after activation. Review screenshots are saved under the ignored `review/` directory, not published with the site.
+
 | Check | Result |
 |---|---|
 | Preserved baseline | `6aed8a2` remains the initial website commit. The revised tree is committed separately. |
@@ -22,6 +28,6 @@ python3.12 -m venv .venv-review
 .venv-review/bin/python scripts/browser_review.py
 ```
 
-The test serves the static build into Playwright at the final custom origin using request interception. It needs no local HTTP server or DNS. It checks every generated route at 1440 × 1000, 768 × 1024 and 390 × 844, then tests keyboard focus, navigation, checksum disclosure, image decode and resolution, console and request failures, and the 404. Full-page captures are saved under `review/<engine>/<viewport>/`. Run with `--browser chromium` or `--browser webkit` to select one engine.
+The test serves the static build into Playwright at the final custom origin using request interception. It needs no local HTTP server or DNS. It checks every generated route at 1440 × 1000, 768 × 1024 and 390 × 844, then tests keyboard focus, navigation, checksum disclosure, image decode and resolution, console and request failures, video privacy and activation, the no-JavaScript fallback, and the 404. The YouTube iframe is stubbed for deterministic offline tests; live playback needs a separate online check. Full-page captures are saved under `review/<engine>/<viewport>/`. Run with `--browser chromium` or `--browser webkit` to select one engine.
 
 The macOS **Browser review** GitHub Actions workflow runs the same tests and captures each engine’s screenshots as a workflow artifact. This validates the build and layout independently of the public deployment.
